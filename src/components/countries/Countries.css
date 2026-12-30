@@ -137,6 +137,11 @@
   margin-top: var(--spacing-2xl);
 }
 
+/* Error Message */
+.load-error {
+  text-align: center;
+}
+
 /* Section Titles */
 h1 {
   text-align: center;

@@ -6,21 +6,30 @@ const Countries = ({ countriesPromise }) => {
   const [visitedCountries, setVisitedCountries] = useState([]);
   const [visitedFlags, setVisitedFlags] = useState([]);
 
+  // Clicking adds the item, clicking again removes it
+  const toggle = (list, item) =>
+    list.includes(item) ? list.filter((i) => i !== item) : [...list, item];
+
   const handleVisitedCountries = (country) => {
-    // console.log("visitedCountries clicked", country);
-    const newVisitedCountries = [...visitedCountries, country];
-    setVisitedCountries(newVisitedCountries);
+    setVisitedCountries((prev) => toggle(prev, country));
   };
   const handleVisitedFlags = (flag) => {
-    console.log("object", flag);
-    const newVisitedFlags = [...visitedFlags, flag];
-    setVisitedFlags(newVisitedFlags);
+    setVisitedFlags((prev) => toggle(prev, flag));
   };
 
-  const countriesData = use(countriesPromise);
-  //   console.log(countriesData);
-  const countries = countriesData.countries;
-  //   console.log(countries);
+  const { countries, failed } = use(countriesPromise);
+
+  if (failed) {
+    return (
+      <>
+        <h1>🌍 Explore the World</h1>
+        <p className="load-error" role="alert">
+          Sorry, the countries could not be loaded. Please check your connection
+          and refresh the page.
+        </p>
+      </>
+    );
+  }
 
   return (
     <>
@@ -49,8 +58,8 @@ const Countries = ({ countriesPromise }) => {
         <div className="visited-section">
           <h3>✅ Visited Countries</h3>
           <ol className="visited-list">
-            {visitedCountries.map((country, index) => (
-              <li key={index}>{country.name.common}</li>
+            {visitedCountries.map((country) => (
+              <li key={country.cca3.cca3}>{country.name.common}</li>
             ))}
           </ol>
         </div>
@@ -61,8 +70,8 @@ const Countries = ({ countriesPromise }) => {
         <div className="flags-section">
           <h3>🚩 Visited Flags ({visitedFlags.length})</h3>
           <div className="visited-flags-container">
-            {visitedFlags.map((flag, index) => (
-              <img key={index} src={flag} alt="visited flag" />
+            {visitedFlags.map((flag) => (
+              <img key={flag} src={flag} alt="visited flag" />
             ))}
           </div>
         </div>
@@ -72,8 +81,10 @@ const Countries = ({ countriesPromise }) => {
       <div className="countries">
         {countries.map((country) => (
           <Country
-            key={country.cca3}
+            key={country.cca3.cca3}
             country={country}
+            visited={visitedCountries.includes(country)}
+            flagAdded={visitedFlags.includes(country.flags.flags.png)}
             handleVisitedCountries={handleVisitedCountries}
             handleVisitedFlags={handleVisitedFlags}
           />
