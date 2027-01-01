@@ -78,7 +78,7 @@ react-World-on-the-go/
 1. **Clone the repository**
 
    ```bash
-   git clone https://github.com/MSabbirHossen/React_Pracrice-World-on-the-go.git
+   git clone https://github.com/sabb1rhossen/React_Pracrice-World-on-the-go.git
    cd react-world-on-the-go
    ```
 
