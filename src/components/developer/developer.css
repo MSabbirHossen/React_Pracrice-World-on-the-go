@@ -1,0 +1,470 @@
+/* The developer page. The first block takes its colours from this app; the rest
+   is the same in every project of Md. Sabbir Hossen. */
+.dev-info {
+  --dev-surface: var(--bg-primary);
+  --dev-hover: var(--bg-secondary);
+  --dev-ink: var(--text-primary);
+  --dev-muted: var(--text-secondary);
+  --dev-accent: #7c3aed;
+  --dev-radius: 16px;
+  --dev-heading: inherit;
+  --dev-scale: 1;
+}
+
+@media (prefers-color-scheme: dark) {
+  .dev-info {
+    --dev-accent: #a78bfa;
+  }
+}
+
+.dev-info {
+  max-width: 32rem;
+  margin: 0 auto;
+  padding: 1rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  color: var(--dev-ink);
+  font-size: calc(1rem * var(--dev-scale));
+  line-height: 1.6;
+  text-align: start;
+}
+
+.dev-info :is(h1, h2, p, ul) {
+  margin: 0;
+  padding: 0;
+}
+
+.dev-info :is(h1, h2) {
+  color: inherit;
+  background: none;
+  -webkit-text-fill-color: currentcolor;
+}
+
+.dev-info p {
+  color: inherit;
+  text-wrap: pretty;
+}
+
+.dev-info ul {
+  list-style: none;
+}
+
+.dev-info a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.dev-info :focus-visible {
+  outline: 2px solid var(--dev-accent);
+  outline-offset: 2px;
+}
+
+.dev-info .dev-head {
+  margin: 0 0 0.75rem;
+  padding: 0;
+  border: 0;
+  text-align: center;
+}
+
+.dev-info .dev-head img {
+  display: block;
+  width: 6rem;
+  height: 6rem;
+  margin: 0 auto 0.875rem;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.dev-info h1 {
+  margin-bottom: 0.5rem;
+  font-family: var(--dev-heading);
+  font-size: calc(2rem * var(--dev-scale));
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.dev-info .dev-head p {
+  color: var(--dev-muted);
+  font-size: calc(1rem * var(--dev-scale));
+}
+
+.dev-info .dev-head .dev-place {
+  margin-top: 0.125rem;
+  font-size: calc(0.875rem * var(--dev-scale));
+}
+
+.dev-tile {
+  padding: 1.375rem 1.5rem;
+  border-radius: var(--dev-radius);
+  background: var(--dev-surface);
+}
+
+.dev-info h2 {
+  margin-bottom: 0.75rem;
+  font-family: inherit;
+  font-size: calc(1.125rem * var(--dev-scale));
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: normal;
+}
+
+.dev-tile p + p,
+.dev-tile p + div:not([hidden]) {
+  margin-top: 0.75rem;
+}
+
+.dev-tile div p:last-child {
+  font-weight: 700;
+}
+
+.dev-info .dev-toggle {
+  min-height: 2.75rem;
+  margin: 0.25rem 0 -0.625rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  transform: none;
+  color: var(--dev-accent);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.dev-info .dev-toggle:hover {
+  text-decoration: underline;
+}
+
+.dev-form {
+  display: grid;
+  gap: 0.875rem;
+}
+
+.dev-info .dev-reasons {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.dev-info .dev-reason {
+  position: relative;
+  box-sizing: border-box;
+  min-height: 2.25rem;
+  margin: 0;
+  padding: 0.375rem 0.875rem;
+  display: flex;
+  align-items: center;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px var(--dev-muted);
+  color: inherit;
+  font-size: calc(0.875rem * var(--dev-scale));
+  font-weight: 400;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.dev-info .dev-reason:hover {
+  background: var(--dev-hover);
+}
+
+.dev-info .dev-reason:has(:checked) {
+  background: var(--dev-hover);
+  box-shadow: inset 0 0 0 2px var(--dev-accent);
+}
+
+.dev-info .dev-reason:has(:focus-visible) {
+  outline: 2px solid var(--dev-accent);
+  outline-offset: 2px;
+}
+
+/* The whole pill or logo is the control, so the radio itself lies over it unseen. */
+.dev-info :is(.dev-reason, .dev-logo) input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.dev-info .dev-form textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 6rem;
+  margin: 0;
+  padding: 0.75rem 0.875rem;
+  border: 1px solid var(--dev-muted);
+  border-radius: min(var(--dev-radius), 12px);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  resize: vertical;
+}
+
+.dev-info .dev-form textarea::placeholder {
+  color: var(--dev-muted);
+  opacity: 1;
+}
+
+.dev-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.dev-info .dev-logos {
+  flex: none;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: flex;
+  gap: 0.75rem;
+}
+
+.dev-info .dev-logo {
+  position: relative;
+  display: block;
+  margin: 0;
+  padding: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+/* Only the chosen app keeps its own colour; the inline colour needs !important. */
+.dev-info .dev-logo:not(:has(:checked)) .dev-mark {
+  background: transparent !important;
+  box-shadow: inset 0 0 0 1px var(--dev-muted);
+  color: var(--dev-muted);
+}
+
+.dev-info .dev-logo:not(:has(:checked)):hover .dev-mark {
+  background: var(--dev-hover) !important;
+}
+
+.dev-info .dev-logo:has(:focus-visible) {
+  outline: 2px solid var(--dev-accent);
+  outline-offset: 2px;
+}
+
+.dev-info .dev-send {
+  flex: 1;
+  min-width: 0;
+  min-height: 2.75rem;
+  margin: 0;
+  margin-inline-start: 0.25rem;
+  padding: 0.5rem 1rem;
+  border: 0;
+  border-radius: min(var(--dev-radius), 12px);
+  background: var(--dev-accent);
+  box-shadow: none;
+  transform: none;
+  color: var(--dev-surface);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.dev-info .dev-send:hover {
+  opacity: 0.9;
+}
+
+.dev-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.dev-info .dev-rows {
+  margin: 0 -0.5rem -0.5rem;
+  display: grid;
+  gap: 0.25rem;
+}
+
+.dev-info .dev-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem;
+  border-radius: min(var(--dev-radius), 16px);
+}
+
+.dev-info .dev-row:hover {
+  background: var(--dev-hover);
+}
+
+.dev-row-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.dev-row-title,
+.dev-row-note {
+  display: block;
+  overflow-wrap: anywhere;
+  line-height: 1.45;
+}
+
+.dev-row-title {
+  font-size: calc(0.9375rem * var(--dev-scale));
+  font-weight: 700;
+}
+
+.dev-row-note {
+  color: var(--dev-muted);
+  font-size: calc(0.8125rem * var(--dev-scale));
+}
+
+[dir="rtl"] .dev-row-title,
+[dir="rtl"] .dev-row-note {
+  text-align: right;
+}
+
+.dev-info .dev-mark,
+.dev-info .dev-icon {
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+}
+
+.dev-mark {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+}
+
+.dev-mark svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.dev-icon {
+  display: block;
+  object-fit: contain;
+}
+
+.dev-info .dev-letter {
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--dev-hover);
+  color: var(--dev-accent);
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.dev-arrow {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: var(--dev-muted);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+[dir="rtl"] .dev-arrow {
+  transform: scaleX(-1);
+}
+
+.dev-info .dev-profiles {
+  margin-top: 0.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.dev-profiles a {
+  display: block;
+  border-radius: 50%;
+}
+
+.dev-profiles a:hover .dev-mark {
+  opacity: 0.8;
+}
+
+/* Tooltips: on hover, and for the keyboard on focus. */
+.dev-info [data-tip] {
+  position: relative;
+}
+
+.dev-info [data-tip]::after {
+  content: attr(data-tip);
+  content: attr(data-tip) / "";
+  position: absolute;
+  z-index: 2;
+  bottom: calc(100% + 0.5rem);
+  width: max-content;
+  padding: 0.375rem 0.625rem;
+  border-radius: 8px;
+  background: var(--dev-ink);
+  color: var(--dev-surface);
+  font-size: calc(0.8125rem * var(--dev-scale));
+  font-weight: 400;
+  line-height: 1.4;
+  text-align: start;
+  white-space: pre-line;
+  unicode-bidi: plaintext;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+
+.dev-info .dev-logo::after {
+  inset-inline-start: 0;
+}
+
+.dev-info .dev-row::after {
+  inset-inline-end: 0;
+  bottom: calc(100% - 0.5rem);
+}
+
+.dev-info .dev-profiles a::after {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* The outer two open inwards, so they stay on a phone's screen. */
+.dev-info .dev-profiles li:first-child a::after {
+  left: auto;
+  inset-inline-start: 0;
+  transform: none;
+}
+
+.dev-info .dev-profiles li:last-child a::after {
+  left: auto;
+  inset-inline-end: 0;
+  transform: none;
+}
+
+.dev-info [data-tip]:focus-visible::after,
+.dev-info .dev-logo:has(:focus-visible)::after {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .dev-info [data-tip]:hover::after {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 480px) {
+  .dev-tile {
+    padding: 1.125rem;
+  }
+}

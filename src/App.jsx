@@ -1,6 +1,7 @@
-import { Suspense } from "react";
+import { Suspense, useSyncExternalStore } from "react";
 import "./App.css";
 import Countries from "./components/countries/Countries";
+import { DeveloperInfo } from "./components/developer/DeveloperInfo";
 
 const countriesPromise = fetch(
   "https://openapi.programming-hero.com/api/all"
@@ -20,12 +21,32 @@ const countriesPromise = fetch(
     return { countries: [], failed: true };
   });
 
+// The page has no router, so the developer page lives at #developer
+const watchHash = (onChange) => {
+  window.addEventListener("hashchange", onChange);
+  return () => window.removeEventListener("hashchange", onChange);
+};
+
 function App() {
+  const hash = useSyncExternalStore(watchHash, () => window.location.hash);
+
+  if (hash === "#developer") {
+    return (
+      <>
+        <a href="#">Back to the countries</a>
+        <DeveloperInfo />
+      </>
+    );
+  }
+
   return (
     <>
       <Suspense fallback={"Loading..."}>
         <Countries countriesPromise={countriesPromise}></Countries>
       </Suspense>
+      <footer className="site-footer">
+        <a href="#developer">About the developer</a>
+      </footer>
     </>
   );
 }
