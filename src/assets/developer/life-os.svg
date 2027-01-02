@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="15" fill="#4B3FD1"/>
+  <!-- The mark from src/components/Logo.jsx, 1.2x larger so it stays clear in a browser tab. -->
+  <g transform="translate(-6.4 -6.1) scale(1.2)">
+    <path d="M18.5 15V33.5A15 15 0 0 0 33.5 48.5H45.5" stroke="#FFF" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="38" cy="29" r="8.25" stroke="#FFB868" stroke-width="6.5"/>
+  </g>
+</svg>

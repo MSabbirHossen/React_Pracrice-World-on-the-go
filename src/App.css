@@ -60,3 +60,8 @@ header p {
   color: var(--text-secondary);
   font-size: 0.9rem;
 }
+
+.site-footer {
+  margin-top: var(--spacing-2xl);
+  text-align: center;
+}

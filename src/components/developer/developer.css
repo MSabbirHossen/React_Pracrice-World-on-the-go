@@ -1,0 +1,255 @@
+/* The developer page. The first block takes its colours from this app; the rest
+   is the same in every project of Md. Sabbir Hossen. */
+.dev-info {
+  --dev-surface: var(--bg-primary);
+  --dev-hover: var(--bg-secondary);
+  --dev-ink: var(--text-primary);
+  --dev-muted: var(--text-secondary);
+  --dev-accent: #7c3aed;
+  --dev-radius: 16px;
+  --dev-heading: inherit;
+  --dev-scale: 1;
+}
+
+@media (prefers-color-scheme: dark) {
+  .dev-info {
+    --dev-accent: #a78bfa;
+  }
+}
+
+.dev-info {
+  max-width: 32rem;
+  margin: 0 auto;
+  padding: 1rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  color: var(--dev-ink);
+  font-size: calc(1rem * var(--dev-scale));
+  line-height: 1.6;
+  text-align: start;
+}
+
+.dev-info :is(h1, h2, p, ul) {
+  margin: 0;
+  padding: 0;
+}
+
+.dev-info :is(h1, h2) {
+  color: inherit;
+  background: none;
+  -webkit-text-fill-color: currentcolor;
+}
+
+.dev-info p {
+  color: inherit;
+  text-wrap: pretty;
+}
+
+.dev-info ul {
+  list-style: none;
+}
+
+.dev-info a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.dev-info :focus-visible {
+  outline: 2px solid var(--dev-accent);
+  outline-offset: 2px;
+}
+
+.dev-info .dev-head {
+  margin: 0 0 0.75rem;
+  padding: 0;
+  border: 0;
+  text-align: center;
+}
+
+.dev-info .dev-head img {
+  display: block;
+  width: 6rem;
+  height: 6rem;
+  margin: 0 auto 0.875rem;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.dev-info h1 {
+  margin-bottom: 0.5rem;
+  font-family: var(--dev-heading);
+  font-size: calc(2rem * var(--dev-scale));
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.dev-info .dev-head p {
+  color: var(--dev-muted);
+  font-size: calc(1rem * var(--dev-scale));
+}
+
+.dev-info .dev-head .dev-place {
+  margin-top: 0.125rem;
+  font-size: calc(0.875rem * var(--dev-scale));
+}
+
+.dev-tile {
+  padding: 1.375rem 1.5rem;
+  border-radius: var(--dev-radius);
+  background: var(--dev-surface);
+}
+
+.dev-info h2 {
+  margin-bottom: 0.75rem;
+  font-family: inherit;
+  font-size: calc(1.125rem * var(--dev-scale));
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: normal;
+}
+
+.dev-tile p + p,
+.dev-tile p + div:not([hidden]) {
+  margin-top: 0.75rem;
+}
+
+.dev-tile div p:last-child {
+  font-weight: 700;
+}
+
+.dev-info .dev-toggle {
+  min-height: 2.75rem;
+  margin: 0.25rem 0 -0.625rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  transform: none;
+  color: var(--dev-accent);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.dev-info .dev-toggle:hover {
+  text-decoration: underline;
+}
+
+.dev-info .dev-rows {
+  margin: 0 -0.5rem -0.5rem;
+  display: grid;
+  gap: 0.25rem;
+}
+
+.dev-info .dev-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem;
+  border-radius: min(var(--dev-radius), 16px);
+}
+
+.dev-info .dev-row:hover {
+  background: var(--dev-hover);
+}
+
+.dev-row-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.dev-row-title,
+.dev-row-note {
+  display: block;
+  overflow-wrap: anywhere;
+  line-height: 1.45;
+}
+
+.dev-row-title {
+  font-size: calc(0.9375rem * var(--dev-scale));
+  font-weight: 700;
+}
+
+.dev-row-note {
+  color: var(--dev-muted);
+  font-size: calc(0.8125rem * var(--dev-scale));
+}
+
+[dir="rtl"] .dev-row-title,
+[dir="rtl"] .dev-row-note {
+  text-align: right;
+}
+
+.dev-info .dev-mark,
+.dev-info .dev-icon {
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+}
+
+.dev-mark {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+}
+
+.dev-mark svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.dev-icon {
+  display: block;
+  object-fit: contain;
+}
+
+.dev-info .dev-letter {
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--dev-hover);
+  color: var(--dev-accent);
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.dev-arrow {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: var(--dev-muted);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+[dir="rtl"] .dev-arrow {
+  transform: scaleX(-1);
+}
+
+.dev-info .dev-profiles {
+  margin-top: 0.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.dev-profiles a {
+  display: block;
+  border-radius: 50%;
+}
+
+.dev-profiles a:hover {
+  opacity: 0.8;
+}
+
+@media (max-width: 480px) {
+  .dev-tile {
+    padding: 1.125rem;
+  }
+}
