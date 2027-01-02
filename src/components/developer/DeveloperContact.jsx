@@ -69,7 +69,7 @@ export function DeveloperContact({ text }) {
               <label
                 key={chat.id}
                 className="dev-logo"
-                title={`${text.links[chat.id]}: ${chat.handle}`}
+                data-tip={`${text.links[chat.id]}\n${chat.handle}`}
               >
                 <input
                   type="radio"

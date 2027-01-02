@@ -394,8 +394,73 @@
   border-radius: 50%;
 }
 
-.dev-profiles a:hover {
+.dev-profiles a:hover .dev-mark {
   opacity: 0.8;
+}
+
+/* Tooltips: on hover, and for the keyboard on focus. */
+.dev-info [data-tip] {
+  position: relative;
+}
+
+.dev-info [data-tip]::after {
+  content: attr(data-tip);
+  content: attr(data-tip) / "";
+  position: absolute;
+  z-index: 2;
+  bottom: calc(100% + 0.5rem);
+  width: max-content;
+  padding: 0.375rem 0.625rem;
+  border-radius: 8px;
+  background: var(--dev-ink);
+  color: var(--dev-surface);
+  font-size: calc(0.8125rem * var(--dev-scale));
+  font-weight: 400;
+  line-height: 1.4;
+  text-align: start;
+  white-space: pre-line;
+  unicode-bidi: plaintext;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+
+.dev-info .dev-logo::after {
+  inset-inline-start: 0;
+}
+
+.dev-info .dev-row::after {
+  inset-inline-end: 0;
+  bottom: calc(100% - 0.5rem);
+}
+
+.dev-info .dev-profiles a::after {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* The outer two open inwards, so they stay on a phone's screen. */
+.dev-info .dev-profiles li:first-child a::after {
+  left: auto;
+  inset-inline-start: 0;
+  transform: none;
+}
+
+.dev-info .dev-profiles li:last-child a::after {
+  left: auto;
+  inset-inline-end: 0;
+  transform: none;
+}
+
+.dev-info [data-tip]:focus-visible::after,
+.dev-info .dev-logo:has(:focus-visible)::after {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .dev-info [data-tip]:hover::after {
+    opacity: 1;
+  }
 }
 
 @media (max-width: 480px) {
