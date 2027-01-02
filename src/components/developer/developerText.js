@@ -15,6 +15,7 @@ export const TEXT = {
     direct: "Contact directly",
     reason: "Why are you writing?",
     reasons: ["I have a question", "I found a problem", "I have an idea", "Let’s work together"],
+    sendVia: "Send with",
     send: "Send",
     sendTelegram: "Send on Telegram",
     placeholder: "Write your message",

@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { BrandMark } from "./BrandMark";
-import { CHATS, messageLink, outside } from "./developerData";
+import { CHATS, messageLink } from "./developerData";
 
-/** One message, sent from the visitor's own WhatsApp, Telegram or email. */
+/** One message, written here and sent from the visitor's own WhatsApp, Telegram or email. */
 export function DeveloperContact({ text }) {
   const [picked, setReason] = useState("");
   const [message, setMessage] = useState("");
@@ -10,19 +10,17 @@ export function DeveloperContact({ text }) {
 
   // A reason picked before the language changed no longer counts
   const reason = text.reasons.includes(picked) ? picked : "";
-  const note = message.trim();
   const subject = reason ? `${reason} · ${text.subject}` : text.subject;
-  // A logo also works on its own: with nothing written it just opens the chat
-  const linkTo = (link) => (note || reason ? messageLink(link, subject, note) : link);
   const sendLabel =
     via === "email" ? text.sendEmail : via === "telegram" ? text.sendTelegram : text.sendWhatsapp;
 
   const send = () => {
     const chat = CHATS.find(({ id }) => id === via);
     if (!chat) return;
+    const link = messageLink(chat.link, subject, message.trim());
     // A mail link must not leave an empty tab behind
-    if (via === "email") window.open(linkTo(chat.link), "_self");
-    else window.open(linkTo(chat.link), "_blank", "noopener,noreferrer");
+    if (via === "email") window.open(link, "_self");
+    else window.open(link, "_blank", "noopener,noreferrer");
   };
 
   return (
@@ -65,18 +63,26 @@ export function DeveloperContact({ text }) {
           }}
         />
         <div className="dev-actions">
-          {CHATS.map((chat) => (
-            <a
-              key={chat.id}
-              {...outside(linkTo(chat.link))}
-              className={via === chat.id ? "dev-logo is-on" : "dev-logo"}
-              aria-label={`${text.links[chat.id]}: ${chat.handle}`}
-              title={`${text.links[chat.id]}: ${chat.handle}`}
-              onClick={() => setVia(chat.id)}
-            >
-              <BrandMark {...chat} />
-            </a>
-          ))}
+          <fieldset className="dev-logos">
+            <legend className="dev-sr">{text.sendVia}</legend>
+            {CHATS.map((chat) => (
+              <label
+                key={chat.id}
+                className="dev-logo"
+                title={`${text.links[chat.id]}: ${chat.handle}`}
+              >
+                <input
+                  type="radio"
+                  name="dev-via"
+                  value={chat.id}
+                  aria-label={text.links[chat.id]}
+                  checked={via === chat.id}
+                  onChange={() => setVia(chat.id)}
+                />
+                <BrandMark {...chat} />
+              </label>
+            ))}
+          </fieldset>
           <button type="submit" className="dev-send" aria-label={sendLabel} title={sendLabel}>
             {text.send}
           </button>

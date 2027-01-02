@@ -183,8 +183,8 @@
   outline-offset: 2px;
 }
 
-/* The whole pill is the control, so the radio itself lies over it unseen. */
-.dev-info .dev-reason input {
+/* The whole pill or logo is the control, so the radio itself lies over it unseen. */
+.dev-info :is(.dev-reason, .dev-logo) input {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -221,26 +221,39 @@
   gap: 0.75rem;
 }
 
-.dev-info .dev-logo {
+.dev-info .dev-logos {
   flex: none;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: flex;
+  gap: 0.75rem;
+}
+
+.dev-info .dev-logo {
+  position: relative;
   display: block;
+  margin: 0;
+  padding: 0;
   border-radius: 50%;
+  cursor: pointer;
 }
 
-.dev-info .dev-logo:hover {
-  opacity: 0.85;
+/* Only the chosen app keeps its own colour; the inline colour needs !important. */
+.dev-info .dev-logo:not(:has(:checked)) .dev-mark {
+  background: transparent !important;
+  box-shadow: inset 0 0 0 1px var(--dev-muted);
+  color: var(--dev-muted);
 }
 
-/* The ring shows which app the Send button opens. */
-.dev-info .dev-logo.is-on {
-  box-shadow:
-    0 0 0 2px var(--dev-surface),
-    0 0 0 4px var(--dev-accent);
+.dev-info .dev-logo:not(:has(:checked)):hover .dev-mark {
+  background: var(--dev-hover) !important;
 }
 
-.dev-info .dev-logo:focus-visible {
-  outline-color: var(--dev-ink);
-  outline-offset: 5px;
+.dev-info .dev-logo:has(:focus-visible) {
+  outline: 2px solid var(--dev-accent);
+  outline-offset: 2px;
 }
 
 .dev-info .dev-send {
