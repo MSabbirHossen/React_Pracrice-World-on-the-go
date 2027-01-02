@@ -85,7 +85,13 @@ export const PROJECTS = [
   { id: "part-time-coder", name: "Part-Time Coder", site: "https://part-time-coder.vercel.app" },
 ];
 
-/** Opens WhatsApp or the mail app with the message already written. */
+// Mail links open the mail app; everything else opens in a new tab.
+export const outside = (link) =>
+  link.startsWith("mailto:")
+    ? { href: link }
+    : { href: link, target: "_blank", rel: "noopener noreferrer" };
+
+/** Opens the chat or the mail app with the message already written. */
 export const messageLink = (link, subject, message) =>
   link.startsWith("mailto:")
     ? `${link}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message.replace(/\r?\n/g, "\r\n"))}`
