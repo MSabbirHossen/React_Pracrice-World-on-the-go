@@ -13,6 +13,13 @@ export const TEXT = {
     readMore: "Read more",
     showLess: "Show less",
     direct: "Contact directly",
+    message: "Send a message",
+    messageNote: "It opens in the app you choose, ready to send.",
+    placeholder: "Write your message",
+    sendVia: "Send with",
+    sendWhatsapp: "Send on WhatsApp",
+    sendEmail: "Send by email",
+    subject: "Message from World on the Go",
     projects: "Projects",
     links: {
       whatsapp: "WhatsApp",
