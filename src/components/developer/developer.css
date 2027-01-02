@@ -429,6 +429,11 @@
   inset-inline-start: 0;
 }
 
+/* The email address is long: start it one logo earlier, so it fits a 320px screen. */
+.dev-info .dev-logo:last-child::after {
+  inset-inline-start: -3.5rem;
+}
+
 .dev-info .dev-row::after {
   inset-inline-end: 0;
   bottom: calc(100% - 0.5rem);
